@@ -1,0 +1,7 @@
+data:
+  seasons: [2016, 2017, 2018, 2019, 2020, 2021, 2022, 2023, 2024]
+  cache_dir: "data/raw/"
+  processed_dir: "data/processed/"
+  format: "parquet"
+  # Include regular season and playoffs
+  season_types: ["REG", "POST"]

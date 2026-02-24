@@ -1,0 +1,33 @@
+calibration:
+  # Seasons used to derive empirical weights
+  calibration_seasons: [2016, 2017, 2018, 2019, 2020, 2021, 2022, 2023, 2024]
+  # Minimum plays in a bucket for the weight to be trusted
+  min_bucket_sample: 100
+
+normalization:
+  # Target league-mean wPV on the normalized scale (mimics wOBA ~0.320)
+  target_mean: 0.320
+
+buckets:
+  # Air yard boundaries for completion depth buckets
+  short_comp_max: 5
+  med_comp_max: 15
+  # deep_comp is anything above med_comp_max
+
+  # TD air yard boundary
+  td_deep_min: 11
+  # td_short is air_yards <= td_deep_min - 1
+
+  # Rush yard boundaries
+  rush_short_max: 3
+  rush_med_max: 8
+  # rush_long is anything above rush_med_max
+
+  # Scramble threshold (positive vs negative)
+  scramble_pos_min: 1
+
+# Year-over-year stability flag threshold
+yoy_shift_threshold: 0.15
+
+output:
+  weights_dir: "output/weights/"

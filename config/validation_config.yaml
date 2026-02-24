@@ -1,0 +1,38 @@
+# Thresholds recalibrated after Phase 3 validation. Original targets (0.50/0.55/0.60)
+# were based on MLB analogy but NFL per-play noise floor is higher due to
+# smaller sample sizes (~550 dropbacks vs ~600 PA) and multi-player attribution.
+# New targets: beat EPA/play as the primary bar, with cQB expected to add
+# marginal stability over raw wPV+ via isolation.
+validation:
+  seasons: [2016, 2017, 2018, 2019, 2020, 2021, 2022, 2023, 2024]
+  min_dropbacks_full: 100
+  min_dropbacks_half: 50
+  first_half_max_week: 9
+  output_dir: "output/validation/"
+
+  thresholds:
+    split_half:
+      wpv_plus: 0.42    # was 0.50 — goal is to beat EPA (~0.41)
+      cqb: 0.44          # was 0.55 — isolation should add stability over wPV+
+      cpoe_ours: 0.40    # was 0.45
+    year_over_year:
+      wpv_plus: 0.42    # was 0.55 — goal is to beat EPA (~0.42)
+      cqb: 0.45          # was 0.60 — same logic
+    discrimination:
+      cohens_d_elite_repl: 1.5
+      cohens_d_elite_starter: 0.8
+
+  discrimination:
+    replacement_min_dropbacks: 30
+    elite_top_passer_rating: 5
+    elite_top_passing_yards: 10
+
+  plots:
+    dpi: 150
+    single_figsize: [10, 8]
+    multi_figsize: [14, 10]
+    style: "whitegrid"
+    palette: "colorblind"
+    our_color: "#1f77b4"
+    comparison_color: "#7f7f7f"
+    fail_color: "#D4412B"

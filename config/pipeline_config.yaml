@@ -1,0 +1,16 @@
+filters:
+  exclude_garbage_time: true
+  garbage_time_wp_lower: 0.05
+  garbage_time_wp_upper: 0.95
+  exclude_kneel_downs: true
+  exclude_spikes: true
+  minimum_dropbacks: 100
+  minimum_carries: 50
+
+play_types:
+  offensive: ["pass", "run"]
+  # qb_scramble is subsumed under pass plays in nflverse
+
+tier3:
+  enabled: true
+  seasons: [2016, 2017, 2018, 2019, 2020, 2021, 2022, 2023, 2024]

@@ -1,0 +1,106 @@
+cpoe_model:
+  # Model type: "logistic" or "xgboost"
+  model_type: "logistic"
+
+  features:
+    - "air_yards"
+    - "air_yards_squared"
+    - "pass_location"
+    - "under_pressure"
+    - "qb_hit"
+    - "is_play_action"
+    - "down"
+
+  training:
+    # Cross-validation folds
+    cv_folds: 5
+    # Holdout the most recent season
+    holdout_latest_season: true
+    # Regularization
+    regularization_C: 1.0
+    # Random seed for reproducibility
+    random_seed: 42
+
+  evaluation:
+    metrics: ["brier_score", "auc", "calibration"]
+
+  # Model persistence paths (relative to project root)
+  output:
+    model_path: "output/models/cpoe_model.pkl"
+    eval_path: "output/models/cpoe_eval.json"
+
+# cQB assembly weights and thresholds
+cqb:
+  # YAC stripping method
+  yac_method: "partial"           # "partial" (xYAC model), "full" (100% strip), "none"
+
+  # Pressure adjustment
+  pressure_adjustment: false       # disabled — proxy too noisy without PFF data
+
+  # Assembly formula
+  formula_version: "v2"           # "v2" (simplified), "v1" (original 4-component)
+  cpoe_weight: 0.15               # weight of CPOE bonus in cQB assembly
+
+  # Deprecated v1 components (kept for reference / A-B comparison)
+  # sack_penalty_weight: -0.5
+  # int_penalty_weight: -0.8
+  # pressure_shrinkage_k: 30
+  # min_pressured_dropbacks: 30
+
+  # xYAC model settings
+  xyac:
+    model_type: "ridge"
+    features:
+      - air_yards
+      - air_yards_squared
+      - pass_location
+      - down
+      - ydstogo
+      - shotgun
+    alpha: 1.0                     # ridge regularization strength
+    cv_folds: 5
+
+  # xYAC model persistence paths
+  xyac_output:
+    model_path: "output/models/xyac_model.pkl"
+    eval_path: "output/models/xyac_eval.json"
+
+  # Shared settings
+  exclude_screens: true
+  exclude_garbage_time: true
+  min_dropbacks: 100
+
+# Pressure adjustment config (used when cqb.pressure_adjustment is true)
+pressure_adjustment:
+  league_avg_pressure_rate: null  # null = compute from data
+  pressure_shrinkage_k: 30
+  min_pressured_dropbacks: 30
+
+# v1 formula weights (kept for A-B comparison when formula_version: "v1")
+cqb_v1:
+  sack_penalty_weight: -0.5
+  int_penalty_weight: -0.8
+
+# ---------------------------------------------------------------------------
+# Tier 3: Opponent Adjustment & WINS
+# ---------------------------------------------------------------------------
+
+opponent_adjustment:
+  method: "ridge"                 # "ridge" or "iterative"
+  alpha: 100                      # ridge regularization — higher = more shrinkage toward mean
+  target_variable: "wpv_partial_yac"  # play-level outcome to decompose
+  include_home_advantage: true
+  min_plays_per_qb: 100          # exclude QBs below this from the model
+  min_plays_per_defense: 200     # defenses below this get shrunk heavily by ridge
+
+replacement_level:
+  method: "dropback_threshold"    # "dropback_threshold" or "draft_capital"
+  max_dropbacks: 200              # for dropback_threshold method
+  min_dropbacks: 30               # minimum to include
+  pool_across_seasons: true       # use all-season average vs per-season
+
+wins:
+  points_per_marginal_win: 22.5   # default, overridden if empirically derived
+  derive_empirically: true        # compute from historical data
+  empirical_seasons: [2016, 2017, 2018, 2019, 2020, 2021, 2022, 2023, 2024]
+  max_deviation_from_default: 0.15  # flag if empirical value deviates > 15%
