@@ -12,12 +12,14 @@ Context-free NFL player evaluation metrics inspired by baseball analytics. Gridi
 
 cQB achieves a split-half stability of **r = 0.470**, the highest of any QB metric tested — beating EPA/play (0.411), passer rating (0.441), and ANY/A (0.451). wPV+ is the **best single predictor of second-half ANY/A** (R² = 0.2084), outperforming EPA/play (0.1818).
 
+These figures are outputs from the validation pipeline described in [METHODOLOGY.md](METHODOLOGY.md). Generated datasets and result artifacts are not committed; reproduce them from the public nflverse source with the commands below.
+
 ## Quick Start
 
 ```bash
 # Clone and install
-git clone github.com/[username]/gridiron-metrics
-cd gridiron-metrics
+git clone https://github.com/riskywindow/NFL-Wins-Above-Replacement.git
+cd NFL-Wins-Above-Replacement
 pip install -e ".[dev]"
 
 # Run the full pipeline (Tiers 1-2 with validation)
@@ -90,4 +92,4 @@ gridiron-metrics/
 
 ## License
 
-[TODO: Add license]
+No license has been selected. The repository is available for inspection, but no reuse license is granted.
